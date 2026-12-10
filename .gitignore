@@ -14,6 +14,8 @@ playwright-report/
 *.exe
 *.log
 /static/models/imgen40/generator_fp16.onnx
+/static/models/story-playground/model_fp16.onnx
+/static/models/story-playground/tokenizer.json
 
 # Fly
 .fly/

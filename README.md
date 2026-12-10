@@ -67,6 +67,7 @@ updated: 2026-06-20 # optional; only after a substantial revision
 slug: my-post        # optional; defaults to filename
 description: "Short summary for SEO/OG."
 image: /static/img/my-post.svg # optional; root-relative article image
+demo: my-demo # optional; slug of a demo under /demos/
 tags: [go, web]
 draft: false
 ---
@@ -101,6 +102,21 @@ To update the ONNX Runtime Web release, replace the WASM entry module, its
 loader and binary, and the accompanying notices together. Update the paths in
 `static/js/imgen40-worker.js` and test generation and cache reuse.
 
+## Story Playground
+
+`/demos/story-playground` runs the TinyStories model in a browser worker. The model
+and its matching tokenizer are Git-ignored. Copy both exports before running or
+building the site.
+
+```sh
+cp ../experiments/nanollm5/export/nanollm5_fp16.onnx static/models/story-playground/model_fp16.onnx
+cp ../experiments/nanollm5/export/tokenizer.json static/models/story-playground/
+shasum -a 256 -c static/models/story-playground/SHA256SUMS
+```
+
+Keep both files in the deployment context. Docker verifies their checksums
+before embedding them. Update both checksums when replacing the export.
+
 ## Deploy (Fly.io)
 
 ```sh
@@ -116,9 +132,9 @@ because Fly builds remotely.
 ## Maintenance
 
 CI runs formatting, generated-file, module, race-test, vet, and vulnerability
-checks for every pull request. Dependabot checks Go modules, GitHub Actions, and
-Docker images weekly. Review dependency updates as normal code changes: read
-release notes, run `go mod tidy` and `make generate check`, then commit
+checks for every pull request. Dependabot checks Go modules, GitHub Actions,
+Docker images, and npm packages weekly. Review release notes, run `go mod tidy`
+and `make generate check`, then commit
 `go.mod`, `go.sum`, and regenerated assets together.
 
 ## Custom domain + TLS

@@ -100,6 +100,11 @@ func (s *Store) loadPosts(fsys fs.FS, r *renderer, includeDrafts bool) error {
 		if _, dup := s.postBySlug[slug]; dup {
 			return fmt.Errorf("%s: duplicate slug %q", p, slug)
 		}
+		if m.Demo != "" {
+			if err := validateSlug(m.Demo); err != nil {
+				return fmt.Errorf("%s: demo: %w", p, err)
+			}
+		}
 
 		raw := string(body)
 		post := &Post{
@@ -113,6 +118,7 @@ func (s *Store) loadPosts(fsys fs.FS, r *renderer, includeDrafts bool) error {
 			Updated:     updated,
 			Description: m.Description,
 			Image:       m.Image,
+			Demo:        m.Demo,
 			Tags:        m.Tags,
 			Draft:       m.Draft,
 			Summary:     summaryFor(m.Summary, m.Description, raw),

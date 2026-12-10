@@ -1,6 +1,15 @@
 package main
 
-import "testing"
+import (
+	"net/http"
+	"testing"
+)
+
+func TestPorkbunClientStopsAtRedirect(t *testing.T) {
+	if got := porkbunClient.CheckRedirect(nil, nil); got != http.ErrUseLastResponse {
+		t.Fatalf("CheckRedirect returned %v, want http.ErrUseLastResponse", got)
+	}
+}
 
 func TestSameNameAcceptsPorkbunNameForms(t *testing.T) {
 	tests := []struct {

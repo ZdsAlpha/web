@@ -8,7 +8,6 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
-	"time"
 
 	"github.com/ZdsAlpha/web/internal/content"
 	"github.com/ZdsAlpha/web/view"
@@ -25,19 +24,12 @@ func Handler(store *content.Store, staticFS fs.FS, baseURL string) http.Handler 
 	// noDirFS disables directory listings; only files are served.
 	staticHandler := http.StripPrefix("/static/", http.FileServerFS(noDirFS{staticFS}))
 	mux.Handle("GET /static/", cacheStatic(staticHandler))
-	mux.HandleFunc("GET "+imgen40ModelPath, func(w http.ResponseWriter, r *http.Request) {
-		if requested := r.URL.Query().Get("v"); requested != "" {
-			version, _ := imgen40Model(staticFS)
-			if requested != version {
-				http.NotFound(w, r)
-				return
-			}
-			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
-		}
-		// Give the model transfer time on slower connections.
-		_ = http.NewResponseController(w).SetWriteDeadline(time.Now().Add(5 * time.Minute))
-		staticHandler.ServeHTTP(w, r)
-	})
+	generator := loadDemoAsset(staticFS, imgen40ModelFile)
+	languageModel := loadDemoAsset(staticFS, storyModelFile)
+	tokenizer := loadDemoAsset(staticFS, storyTokenizerFile)
+	generator.register(mux, staticHandler, true)
+	languageModel.register(mux, staticHandler, true)
+	tokenizer.register(mux, staticHandler, false)
 
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
@@ -67,12 +59,10 @@ func Handler(store *content.Store, staticFS fs.FS, baseURL string) http.Handler 
 		http.Redirect(w, r, target.String(), http.StatusPermanentRedirect)
 	})
 	mux.HandleFunc("GET "+view.StableGANPath, func(w http.ResponseWriter, r *http.Request) {
-		version, modelBytes := imgen40Model(staticFS)
-		var modelURL string
-		if version != "" {
-			modelURL = imgen40ModelPath + "?v=" + version
-		}
-		render(w, r, http.StatusOK, view.StableGANPrototype(modelURL, modelBytes))
+		render(w, r, http.StatusOK, view.StableGANPrototype(generator.versionedURL(), generator.bytes))
+	})
+	mux.HandleFunc("GET "+view.StoryPlaygroundPath, func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, http.StatusOK, view.StoryPlayground(languageModel.versionedURL(), tokenizer.versionedURL()))
 	})
 
 	// Standalone pages live at the root (e.g. /about). Registered as a
@@ -122,7 +112,8 @@ func cacheStatic(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		cacheControl := "public, max-age=3600"
 		switch r.URL.Path {
-		case "/static/js/imgen40.js", imgen40WorkerPath:
+		case "/static/js/imgen40.js", imgen40WorkerPath,
+			"/static/js/story-playground.js", storyWorkerPath, "/static/js/story-playground-tokenizer.js", "/static/js/story-playground-sampling.js":
 			// The page and worker share a message format and should update together.
 			cacheControl = "no-cache"
 		}
@@ -133,20 +124,21 @@ func cacheStatic(next http.Handler) http.Handler {
 
 // securityHeaders sets conservative security headers on every response. The CSP
 // allows only same-origin resources; there are no inline scripts or styles (the
-// theme bootstrap lives in /static/js/theme-init.js). Only the generator worker
-// needs WebAssembly compilation.
+// theme bootstrap lives in /static/js/theme-init.js). Only the demo workers
+// need WebAssembly compilation.
 func securityHeaders(next http.Handler) http.Handler {
 	const csp = "default-src 'self'; " +
 		"style-src 'self'; " +
 		"font-src 'self'; " +
 		"img-src 'self' data:; " +
+		"object-src 'none'; " +
 		"base-uri 'none'; " +
 		"frame-ancestors 'none'; " +
 		"form-action 'self'"
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		h := w.Header()
 		scriptSrc := "script-src 'self'"
-		if r.URL.Path == imgen40WorkerPath {
+		if demoAllowsWASM(r.URL.Path) {
 			scriptSrc += " 'wasm-unsafe-eval'"
 		}
 		h.Set("Content-Security-Policy", csp+"; "+scriptSrc)

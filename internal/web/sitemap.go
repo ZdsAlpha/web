@@ -42,6 +42,7 @@ func sitemap(store *content.Store, baseURL string) http.HandlerFunc {
 			sitemapURL{Loc: baseURL + "/"},
 			sitemapURL{Loc: baseURL + "/demos"},
 			sitemapURL{Loc: baseURL + view.StableGANPath},
+			sitemapURL{Loc: baseURL + view.StoryPlaygroundPath},
 		)
 
 		for _, p := range store.Posts() {

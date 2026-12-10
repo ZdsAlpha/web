@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="252" viewBox="0 0 600 252" role="img" aria-labelledby="title desc">
+  <title id="title">Parameter budget by vocabulary size</title>
+  <desc id="desc">The larger vocabulary needs 6.43 million embedding weights and 9.01 million parameters overall. The TinyStories vocabulary needs 0.52 million embedding weights and 3.10 million parameters overall. Both use 2.58 million other weights.</desc>
+  <style>
+    :root { --paper: #f9fbff; --ink: #172537; --muted: #4c6078; --embedding: #265dc4; --other: #c5d8f3; }
+    @media (prefers-color-scheme: dark) { :root { --paper: #161c25; --ink: #eff4ff; --muted: #a9b7c8; --embedding: #79acff; --other: #3c526e; } }
+    text { font: 500 21px system-ui, sans-serif; fill: var(--muted); }
+    .title { font: 650 25px system-ui, sans-serif; fill: var(--ink); }
+    .total { font: 650 22px system-ui, sans-serif; fill: var(--ink); }
+  </style>
+  <rect width="600" height="252" rx="12" fill="var(--paper)"/>
+  <text class="title" x="30" y="43">Parameter budget by vocabulary size</text>
+
+  <text x="30" y="81">GPT-2 vocabulary · 50,257 entries</text>
+  <rect x="30" y="93" width="455" height="27" rx="5" fill="var(--other)"/>
+  <rect x="30" y="93" width="325" height="27" rx="5" fill="var(--embedding)"/>
+  <text class="total" x="501" y="114">9.0M</text>
+
+  <text x="30" y="158">TinyStories vocabulary · 4,096 entries</text>
+  <rect x="30" y="170" width="157" height="27" rx="5" fill="var(--other)"/>
+  <rect x="30" y="170" width="27" height="27" rx="5" fill="var(--embedding)"/>
+  <text class="total" x="203" y="191">3.1M</text>
+
+  <rect x="30" y="220" width="16" height="16" rx="3" fill="var(--embedding)"/>
+  <text x="55" y="236">Embedding weights</text>
+  <rect x="295" y="220" width="16" height="16" rx="3" fill="var(--other)"/>
+  <text x="320" y="236">Other weights</text>
+</svg>

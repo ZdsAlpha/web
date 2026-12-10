@@ -28,6 +28,15 @@ templ Post(p *content.Post) {
 					</div>
 				}
 			</header>
+			if p.Demo != "" {
+				<aside class="post-demo-callout" aria-labelledby="post-demo-title">
+					<div>
+						<h2 id="post-demo-title">Try the live demo</h2>
+						<p>Start a story and see what the model predicts next.</p>
+					</div>
+					<a href={ "/demos/" + p.Demo }>Open playground <span aria-hidden="true">→</span></a>
+				</aside>
+			}
 			<div class="prose">
 				@templ.Raw(string(p.HTML))
 			</div>

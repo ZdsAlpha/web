@@ -1,6 +1,6 @@
 # ---- Build stage ----
 # Pinned to a patched Go release; bump as new patches ship.
-FROM golang:1.27.4-trixie AS build
+FROM golang:1.27.5-trixie AS build
 WORKDIR /src
 
 # Cache dependencies first.
@@ -10,7 +10,7 @@ RUN go mod download
 COPY . .
 
 # Keep a deploy from shipping a demo with missing or stale model weights.
-RUN sha256sum -c static/models/imgen40/SHA256SUMS
+RUN sha256sum -c static/models/imgen40/SHA256SUMS -c static/models/story-playground/SHA256SUMS
 
 # Build a static, stripped binary. Generated files (view/*_templ.go,
 # static/css/chroma.css) and assets are committed and embedded via //go:embed,

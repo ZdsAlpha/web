@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="517" viewBox="0 0 640 517" role="img" aria-labelledby="title desc">
+<title id="title">Training and validation loss</title>
+<desc id="desc">Training loss falls sharply near the start. Fixed held-out loss decreases from 1.507 to 1.324 nats per token over 11 epochs. The dashed marker shows the training change after epoch five.</desc>
+<style>
+:root{--surface:#f9fbff;--ink:#172537;--muted:#4c6078;--grid:#d4dfed;--train:#265dc4;--valid:#147362}
+@media(prefers-color-scheme:dark){:root{--surface:#161c25;--ink:#eff4ff;--muted:#a9b7c8;--grid:#3d4b5d;--train:#79acff;--valid:#6ad5be}}
+text{font:400 21px ui-sans-serif,system-ui,sans-serif;fill:var(--muted)}
+.heading{font-weight:650;font-size:25px;fill:var(--ink)}
+.value{font-weight:650;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:5px}
+.grid{stroke:var(--grid);stroke-width:1}
+.change{stroke:var(--muted);stroke-dasharray:4 4}
+</style>
+<rect width="640" height="517" fill="var(--surface)" rx="12"/>
+<text class="heading" x="74" y="47">Training loss · trailing median</text>
+<path class="grid" d="M74 214.0H592"/><text x="61" y="220.0" text-anchor="end">1.20</text>
+<path class="grid" d="M74 177.2H592"/><text x="61" y="183.2" text-anchor="end">2.00</text>
+<path class="grid" d="M74 131.1H592"/><text x="61" y="137.1" text-anchor="end">3.00</text>
+<path class="grid" d="M74 85.1H592"/><text x="61" y="91.1" text-anchor="end">4.00</text>
+<text x="74.0" y="240" text-anchor="middle">0</text>
+<text x="215.3" y="240" text-anchor="middle">3</text>
+<text x="309.5" y="240" text-anchor="middle">5</text>
+<text x="403.6" y="240" text-anchor="middle">7</text>
+<text x="497.8" y="240" text-anchor="middle">9</text>
+<text x="592.0" y="240" text-anchor="middle">11</text>
+<path class="change" d="M309.5 69v145"/>
+<polyline points="74.2,77.3 76.4,150.6 78.7,170.7 80.9,181.5 83.1,185.8 85.3,190.5 87.5,192.5 89.7,193.4 92.0,195.4 94.2,196.9 96.4,197.0 98.6,197.7 100.8,198.6 103.1,199.2 105.3,199.4 107.5,200.1 109.7,200.4 111.9,200.5 114.1,200.8 116.4,201.6 118.6,202.0 120.8,201.5 123.0,202.0 125.2,202.5 127.5,203.0 129.7,203.3 131.9,203.0 134.1,202.9 136.3,203.3 138.5,203.4 140.8,203.4 143.0,204.2 145.2,204.0 147.4,203.4 149.6,203.6 151.9,203.9 154.1,204.7 156.3,204.2 158.5,203.6 160.7,203.3 162.9,203.5 165.2,204.6 167.4,204.8 169.6,204.5 171.8,204.9 174.0,205.0 176.3,204.9 178.5,205.0 180.7,205.5 182.9,205.4 185.1,204.7 187.3,205.4 189.6,205.6 191.8,204.7 194.0,204.6 196.2,206.1 198.4,205.8 200.7,205.2 202.9,205.5 205.1,205.7 207.3,205.7 209.5,205.1 211.7,205.6 214.0,205.3 216.2,205.2 218.4,205.4 220.6,205.4 222.8,206.2 225.1,206.4 227.3,206.2 229.5,206.0 231.7,206.1 233.9,205.8 236.1,205.8 238.4,206.8 240.6,205.9 242.8,206.1 245.0,206.3 247.2,206.2 249.5,207.2 251.7,206.6 253.9,206.7 256.1,206.8 258.3,206.4 260.5,206.1 262.8,206.2 265.0,206.8 267.2,206.7 269.4,206.8 271.6,206.8 273.9,206.8 276.1,206.6 278.3,206.3 280.5,206.6 282.7,206.7 284.9,206.7 287.2,207.4 289.4,207.4 291.6,206.2 293.8,206.0 296.0,206.7 298.3,207.4 300.5,207.1 302.7,206.4 304.9,206.1 307.1,207.4 309.3,208.1" fill="none" stroke="var(--train)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="309.6,204.2 311.8,207.2 314.0,207.4 316.2,207.6 318.4,206.9 320.7,205.9 322.9,206.8 325.1,207.7 327.3,208.0 329.5,207.5 331.7,206.7 334.0,206.5 336.2,206.6 338.4,207.4 340.6,207.5 342.8,207.0 345.1,207.2 347.3,207.6 349.5,207.1 351.7,207.0 353.9,207.1 356.1,207.5 358.4,207.5 360.6,207.2 362.8,207.3 365.0,207.8 367.2,208.0 369.5,208.2 371.7,208.0 373.9,207.2 376.1,207.2 378.3,207.3 380.5,207.3 382.8,207.6 385.0,207.2 387.2,207.1 389.4,206.9 391.6,206.9 393.9,207.7 396.1,208.0 398.3,207.7 400.5,207.9 402.7,207.4 404.9,207.1 407.2,207.1 409.4,207.3 411.6,207.7 413.8,208.0 416.0,208.1 418.3,207.6 420.5,207.3 422.7,207.2 424.9,207.7 427.1,207.9 429.3,207.8 431.6,208.3 433.8,208.6 436.0,208.5 438.2,207.3 440.4,207.5 442.7,207.4 444.9,207.2 447.1,207.8 449.3,208.1 451.5,208.1 453.7,207.8 456.0,207.6 458.2,208.3 460.4,208.0 462.6,208.1 464.8,208.3 467.1,208.1 469.3,208.3 471.5,208.2 473.7,207.4 475.9,207.4 478.1,207.4 480.4,207.2 482.6,207.2 484.8,207.6 487.0,207.5 489.2,207.7 491.5,208.0 493.7,206.6 495.9,207.4 498.1,208.1 500.3,208.6 502.5,207.3 504.8,207.7 507.0,208.6 509.2,208.4 511.4,207.9 513.6,208.0 515.9,207.8 518.1,207.8 520.3,207.9 522.5,207.6 524.7,207.6 526.9,208.3 529.2,207.8 531.4,207.6 533.6,207.2 535.8,207.8 538.0,207.8 540.3,207.6 542.5,207.7 544.7,208.3 546.9,208.1 549.1,207.4 551.3,207.6 553.6,208.4 555.8,208.4 558.0,208.7 560.2,208.9 562.4,208.9 564.7,208.8 566.9,208.1 569.1,207.8 571.3,207.8 573.5,208.9 575.7,208.8 578.0,207.8 580.2,207.9 582.4,208.5 584.6,208.1 586.8,208.2 589.0,208.0 591.3,208.0 591.9,208.1" fill="none" stroke="var(--train)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="heading" x="74" y="285">Held-out loss · nats per token</text>
+<path class="grid" d="M74 452.0H592"/><text x="61" y="458.0" text-anchor="end">1.30</text>
+<path class="grid" d="M74 423.0H592"/><text x="61" y="429.0" text-anchor="end">1.35</text>
+<path class="grid" d="M74 394.0H592"/><text x="61" y="400.0" text-anchor="end">1.40</text>
+<path class="grid" d="M74 365.0H592"/><text x="61" y="371.0" text-anchor="end">1.45</text>
+<path class="grid" d="M74 336.0H592"/><text x="61" y="342.0" text-anchor="end">1.50</text>
+<text x="74.0" y="478" text-anchor="middle">1</text>
+<text x="177.6" y="478" text-anchor="middle">3</text>
+<text x="281.2" y="478" text-anchor="middle">5</text>
+<text x="384.8" y="478" text-anchor="middle">7</text>
+<text x="488.4" y="478" text-anchor="middle">9</text>
+<text x="592.0" y="478" text-anchor="middle">11</text>
+<path class="change" d="M281.2 307v145"/>
+<polyline points="74.0,332.0 125.8,364.7 177.6,378.9 229.4,387.0 281.2,388.3 333.0,425.6 384.8,428.6 436.6,431.1 488.4,434.0 540.2,435.6 592.0,437.9" fill="none" stroke="var(--valid)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="74.0" cy="332.0" r="4" fill="var(--valid)"/>
+<circle cx="125.8" cy="364.7" r="4" fill="var(--valid)"/>
+<circle cx="177.6" cy="378.9" r="4" fill="var(--valid)"/>
+<circle cx="229.4" cy="387.0" r="4" fill="var(--valid)"/>
+<circle cx="281.2" cy="388.3" r="4" fill="var(--valid)"/>
+<circle cx="333.0" cy="425.6" r="4" fill="var(--valid)"/>
+<circle cx="384.8" cy="428.6" r="4" fill="var(--valid)"/>
+<circle cx="436.6" cy="431.1" r="4" fill="var(--valid)"/>
+<circle cx="488.4" cy="434.0" r="4" fill="var(--valid)"/>
+<circle cx="540.2" cy="435.6" r="4" fill="var(--valid)"/>
+<circle cx="592.0" cy="437.9" r="4" fill="var(--valid)"/>
+<text class="value" x="592.0" y="426.9" text-anchor="end">1.324</text>
+<text x="334" y="505" text-anchor="middle">Epoch</text></svg>

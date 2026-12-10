@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="365" viewBox="0 0 600 365" role="img" aria-labelledby="title desc">
+  <title id="title">Architecture of the story model</title>
+  <desc id="desc">The token embedding feeds 12 decoder blocks. Each block applies four attention heads of width 32, then a SwiGLU layer with 384 hidden features. The output readout shares the embedding weights and produces 4,096 scores.</desc>
+  <style>
+    :root { --paper: #f9fbff; --surface: #fff; --ink: #172537; --muted: #4c6078; --line: #c6d6ea; --accent: #265dc4; --group: #edf3ff; }
+    @media (prefers-color-scheme: dark) { :root { --paper: #161c25; --surface: #202b39; --ink: #eff4ff; --muted: #a9b7c8; --line: #425776; --accent: #79acff; --group: #1a2b45; } }
+    text { font: 500 21px system-ui, sans-serif; fill: var(--muted); }
+    .label { font: 650 23px system-ui, sans-serif; fill: var(--ink); }
+    .box { fill: var(--surface); stroke: var(--line); }
+    .arrow { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="600" height="365" rx="12" fill="var(--paper)"/>
+
+  <rect class="box" x="32" y="24" width="536" height="57" rx="8"/>
+  <text class="label" x="50" y="61">Token embeddings</text>
+  <text x="550" y="61" text-anchor="end">Width 128</text>
+  <path class="arrow" d="M300 82v20m-5-6 5 6 5-6"/>
+
+  <rect x="32" y="111" width="536" height="147" rx="9" fill="var(--group)" stroke="var(--line)"/>
+  <text class="label" x="50" y="145">Decoder block × 12</text>
+  <rect class="box" x="50" y="158" width="500" height="37" rx="5"/>
+  <text class="label" x="63" y="184">Causal attention</text>
+  <text x="536" y="184" text-anchor="end">4 heads × 32</text>
+  <rect class="box" x="50" y="203" width="500" height="37" rx="5"/>
+  <text class="label" x="63" y="229">SwiGLU</text>
+  <text x="536" y="229" text-anchor="end">Hidden width 384</text>
+  <path class="arrow" d="M300 259v20m-5-6 5 6 5-6"/>
+
+  <rect class="box" x="32" y="288" width="536" height="57" rx="8"/>
+  <text class="label" x="50" y="325">Tied output projection</text>
+  <text x="550" y="325" text-anchor="end">4,096 token scores</text>
+</svg>

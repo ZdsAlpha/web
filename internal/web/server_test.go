@@ -125,11 +125,11 @@ func TestWASMCompilationIsLimitedToGeneratorWorker(t *testing.T) {
 	t.Parallel()
 
 	h := testHandler(t)
-	for _, path := range []string{"/", view.StableGANPath, imgen40WorkerPath} {
+	for _, path := range []string{"/", view.StableGANPath, view.StoryPlaygroundPath, imgen40WorkerPath, storyWorkerPath} {
 		rec := httptest.NewRecorder()
 		h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, path, nil))
 		allowed := strings.Contains(rec.Header().Get("Content-Security-Policy"), "'wasm-unsafe-eval'")
-		if allowed != (path == imgen40WorkerPath) {
+		if allowed != (path == imgen40WorkerPath || path == storyWorkerPath) {
 			t.Errorf("unexpected WebAssembly compilation policy for %s", path)
 		}
 	}
@@ -139,6 +139,7 @@ func TestVersionedGeneratorModel(t *testing.T) {
 	t.Parallel()
 
 	const modelData = "example model"
+	const imgen40ModelPath = "/static/" + imgen40ModelFile
 	digest := fmt.Sprintf("%x", sha256.Sum256([]byte(modelData)))
 	modelURL := imgen40ModelPath + "?v=" + digest[:12]
 	assets := fstest.MapFS{

@@ -28,10 +28,19 @@ import (
 )
 
 const (
-	api    = "https://api.porkbun.com/api/json/v3"
-	domain = "arehman.dev"
-	ttl    = "600"
+	api              = "https://api.porkbun.com/api/json/v3"
+	domain           = "arehman.dev"
+	ttl              = "600"
+	maxResponseBytes = 1 << 20
 )
+
+var porkbunClient = &http.Client{
+	Timeout: 20 * time.Second,
+	CheckRedirect: func(*http.Request, []*http.Request) error {
+		// A redirect can replay the POST body, including both API credentials.
+		return http.ErrUseLastResponse
+	},
+}
 
 type creds struct {
 	APIKey    string `json:"apikey"`
@@ -261,18 +270,23 @@ func post(path string, c creds, extra map[string]string, out any) error {
 	if err != nil {
 		return err
 	}
-	client := &http.Client{Timeout: 20 * time.Second}
-	resp, err := client.Post(api+path, "application/json", bytes.NewReader(buf))
+	resp, err := porkbunClient.Post(api+path, "application/json", bytes.NewReader(buf))
 	if err != nil {
 		return err
 	}
 	defer resp.Body.Close()
-	data, err := io.ReadAll(resp.Body)
+	if resp.StatusCode < http.StatusOK || resp.StatusCode >= http.StatusMultipleChoices {
+		return fmt.Errorf("request %s: HTTP %d", path, resp.StatusCode)
+	}
+	data, err := io.ReadAll(io.LimitReader(resp.Body, maxResponseBytes+1))
 	if err != nil {
 		return err
 	}
+	if len(data) > maxResponseBytes {
+		return fmt.Errorf("decode %s: response exceeds %d bytes", path, maxResponseBytes)
+	}
 	if err := json.Unmarshal(data, out); err != nil {
-		return fmt.Errorf("decode %s (%d): %s", path, resp.StatusCode, string(data))
+		return fmt.Errorf("decode %s: invalid API response", path)
 	}
 	return nil
 }

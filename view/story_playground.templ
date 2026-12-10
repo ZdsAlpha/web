@@ -1,0 +1,93 @@
+package view
+
+const StoryPlaygroundPath = "/demos/story-playground"
+const storyTrainingPost = "/posts/train-a-small-language-model-from-scratch"
+
+templ StoryPlayground(modelURL, tokenizerURL string) {
+	@Layout(Head{
+		Title:       "Story Playground — " + authorName,
+		Description: "Continue a story with a 3.1M-parameter language model and inspect the probabilities behind each next token.",
+		Path:        StoryPlaygroundPath,
+	}) {
+		<article class="story-playground" id="story-playground" data-model-url={ modelURL } data-tokenizer-url={ tokenizerURL }>
+			<header class="story-header">
+				<div>
+					<h1>Story Playground</h1>
+					<p>A 3.1M-parameter language model trained on TinyStories, running in your browser.</p>
+				</div>
+				<a href={ storyTrainingPost }>Read the training write-up <span aria-hidden="true">→</span></a>
+			</header>
+			<section class="story-settings" aria-labelledby="story-settings-title">
+				<h2 id="story-settings-title">Generation settings</h2>
+				<div class="story-settings-grid">
+					<label for="story-new">New tokens<input id="story-new" type="number" min="1" max="1024" step="1" value="128"/></label>
+					<label for="story-temperature">Temperature<input id="story-temperature" type="number" min="0" step="any" value="0.7"/></label>
+					<label for="story-top-k">Top-k<input id="story-top-k" type="number" min="0" max="4096" step="1" value="50" aria-describedby="story-filter-help"/></label>
+					<label for="story-top-p">Top-p<input id="story-top-p" type="number" min="0" max="1" step="any" value="0.9" aria-describedby="story-filter-help"/></label>
+					<label for="story-seed">Seed<input id="story-seed" type="number" step="1" placeholder="Random"/></label>
+					<label for="story-limit">Total token limit<input id="story-limit" type="number" min="1" max="1024" step="1" placeholder="1,024"/></label>
+				</div>
+				<div class="story-settings-footer">
+					<label class="story-eos-switch" for="story-ignore-eos">
+						<input id="story-ignore-eos" type="checkbox" role="switch"/>
+						Ignore end of story
+					</label>
+					<p id="story-filter-help">Set top-k to 0 or top-p to 1 to turn off that filter.</p>
+				</div>
+			</section>
+			<div class="story-workspace">
+				<section class="story-editor" aria-labelledby="story-editor-title">
+					<div class="story-panel-header">
+						<h2 id="story-editor-title"><label for="story-text">Story</label></h2>
+						<span id="story-usage" class="story-token-count">1 / 1,024 tokens</span>
+					</div>
+					<textarea id="story-text" rows="10" maxlength="16384" placeholder="Write a story opening, or leave this blank to start from scratch." spellcheck="false"></textarea>
+					<div class="story-toolbar">
+						<div class="story-actions">
+							<button type="button" id="story-generate" class="story-primary" disabled>Generate</button>
+							<button type="button" id="story-stop" class="story-primary" hidden>Stop</button>
+							<button type="button" id="story-next" disabled>Sample one token</button>
+						</div>
+						<p id="story-status" class="story-status" role="status">
+							if modelURL != "" && tokenizerURL != "" {
+								Loading the model and runtime (about 22 MB the first time)…
+							} else {
+								Model files are unavailable in this build.
+							}
+						</p>
+						<button type="button" id="story-retry" hidden>Retry loading</button>
+						<noscript><p>Enable JavaScript to run the model in your browser.</p></noscript>
+					</div>
+				</section>
+				<section class="story-inspector" aria-labelledby="story-inspector-title">
+					<div class="story-panel-header">
+						<h2 id="story-inspector-title">Next token</h2>
+						<div class="story-modes" role="group" aria-label="Distribution">
+							<button type="button" data-mode="sampler" aria-pressed="true">Sampler</button>
+							<button type="button" data-mode="model" aria-pressed="false">Model</button>
+						</div>
+					</div>
+					<p id="story-distribution-description">Pick a token to append it. Probabilities reflect your settings.</p>
+					<div class="story-candidate-labels" aria-hidden="true"><span>Token</span><span>Probability</span></div>
+					<ul id="story-candidates" aria-label="Next-token candidates" aria-busy="true"></ul>
+					<button type="button" id="story-more" hidden>Show more</button>
+				</section>
+			</div>
+			<section class="story-starters" aria-labelledby="story-starters-title">
+				<h2 id="story-starters-title">Story starters</h2>
+				<div class="story-starter-grid">
+					@storyStarter("Mia’s key", "Mia found a shiny key under her bed.")
+					@storyStarter("The little dragon", "One day, a little dragon named Spark wanted to learn how to fly.")
+				</div>
+			</section>
+		</article>
+		<script type="module" src="/static/js/story-playground.js"></script>
+	}
+}
+
+templ storyStarter(title, opening string) {
+	<button type="button" data-starter={ opening }>
+		<strong>{ title } <span aria-hidden="true">↑</span></strong>
+		<span>{ opening }</span>
+	</button>
+}

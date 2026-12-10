@@ -44,6 +44,10 @@ func newRenderer() *renderer {
 				util.Prioritized(imageAttributeTransformer{}, 100),
 			),
 		),
+		goldmark.WithRendererOptions(
+			// An alignment attribute preserves table alignment under the site's CSP.
+			extension.WithTableCellAlignMethod(extension.TableCellAlignAttribute),
+		),
 		// Note: WithUnsafe() is intentionally NOT set. goldmark escapes raw
 		// HTML by default, which is the safe choice for authored content.
 	)

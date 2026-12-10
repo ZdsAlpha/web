@@ -24,6 +24,7 @@ type Post struct {
 	Updated     time.Time
 	Description string
 	Image       string
+	Demo        string
 	Tags        []string
 	Draft       bool
 	Summary     string
@@ -44,6 +45,7 @@ type meta struct {
 	Slug        string   `yaml:"slug"`
 	Description string   `yaml:"description"`
 	Image       string   `yaml:"image"`
+	Demo        string   `yaml:"demo"`
 	Tags        []string `yaml:"tags"`
 	Draft       bool     `yaml:"draft"`
 	Summary     string   `yaml:"summary"`
